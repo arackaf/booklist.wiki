@@ -51,7 +51,8 @@ The `System.import` will resolve a default export to the React component, and a 
 
 ```
 @connect(stateSelector, actionCreators)
-class C extends Component
+class C extends Component {
+}
 ```
 
 The MobX store replaces `stateSelector` in the code above.  When a submodule is first browsed to, after it imports the store class, and submodule component, it will create a new instance of the store, and render the component, passing the store to the component with the prop name of `submoduleStore`, and also `store`—you can use either in your component; the latter may be more descriptive, but the former was unfortunately chosen initially, and not easily removed.
