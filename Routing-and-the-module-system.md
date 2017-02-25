@@ -4,7 +4,7 @@ This wiki explains how the application detects changes to which module or submod
 
 The code which drives our routing is fairly unsophisticated; it's a relic from the time it was written, about 2011.  When the application starts, and the user logs in, we subscribe to the window onhashchange event. You can see this in `framework/globalUtils/uiInitializer.es6`. 
 
-Whenever the hash changes, we first fire an event on our global message bus, and give any active application sections an opportunity to tack on their own changes, which will merge with the current hash change, *without* creating another entry in history. Once the hash change is finalized, we notify the router.
+Whenever the hash changes, we first fire an event on our global message bus, and give any active application sections an opportunity to tack on their own changes, which will merge with the current hash change *without* creating another entry in history. Once the hash change is finalized, we notify the router.
 
 ## Routing ##
 
