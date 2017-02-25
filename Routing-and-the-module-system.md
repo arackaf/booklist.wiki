@@ -66,7 +66,9 @@ When the hash changes, *leaving* the current submodule, `deactivate` will be cal
 
 When the hash changes back, and the submodule becomes active again, `activate` will be called on the store, and the component will be shown or re-rendered.
 
-When the entire module is exited, those submodules which have been initialized will have `uninitialize` called on the store, if that method exists, as an opportunity to dispose any subscriptions, clean up resources, etc.  `uninitialize` on the module object itself will also be called at this point.
+And of course hash changes within the submodule will again cause `processHash` to be called, and so on, *ad infinitum*.
+
+When the entire module is exited, those submodules which have been initialized will have `uninitialize` called on the store, if that method exists, as an opportunity to dispose any subscriptions, clean up resources, etc.  `uninitialize` on the module object itself will also be called.
 
 ### Submodule behavior in Knockout modules ###
 
